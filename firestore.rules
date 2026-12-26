@@ -180,8 +180,12 @@ service cloud.firestore {
 
     // ONLINE PRESENCE: other users can read only when sharing is enabled.
     match /presence/{uid} {
+      // A signed-in member may check a presence document. A missing document
+      // is treated as offline; an existing hidden status remains private.
       allow read: if signedIn()
-        && (request.auth.uid == uid || resource.data.showOnline == true);
+        && (request.auth.uid == uid
+            || resource == null
+            || resource.data.showOnline == true);
       allow create, update: if isOwner(uid) && validPresence(uid);
       allow delete: if isOwner(uid);
     }
