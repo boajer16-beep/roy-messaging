@@ -382,5 +382,53 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
+    // GAME INVITATIONS: only the sender/recipient can read; only the
+    // recipient can accept or decline a pending invitation.
+    match /gameInvitations/{inviteId} {
+      allow read: if signedIn()
+        && (resource.data.fromUid == request.auth.uid
+            || resource.data.toUid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'fromUid', 'fromName', 'fromUsername', 'toUid', 'toUsername',
+          'gameId', 'gameName', 'status', 'createdAt'
+        ])
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.fromName is string
+        && request.resource.data.fromName.size() <= 32
+        && request.resource.data.fromUsername is string
+        && request.resource.data.fromUsername.size() <= 20
+        && request.resource.data.toUsername is string
+        && request.resource.data.toUsername.size() <= 20
+        && request.resource.data.gameId is string
+        && request.resource.data.gameId in [
+          'eight-ball-pool', 'air-hockey', 'checkers', 'chess',
+          'hill-climb', 'online-darts', 'road-hopper', 'tictactoe',
+          'star-catcher', 'snake'
+        ]
+        && request.resource.data.gameName is string
+        && request.resource.data.gameName.size() <= 50
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if signedIn()
+        && resource.data.toUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.fromUid == resource.data.fromUid
+        && request.resource.data.toUid == resource.data.toUid
+        && request.resource.data.gameId == resource.data.gameId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'respondedAt', 'respondedBy'
+        ])
+        && request.resource.data.status in ['accepted', 'declined']
+        && request.resource.data.respondedBy == request.auth.uid
+        && request.resource.data.respondedAt is timestamp;
+
+      allow delete: if false;
+    }
+
   }
 }
