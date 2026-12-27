@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <form id="authForm"><label class="field hidden" id="nameField"><span>Display name</span><input id="displayName" maxlength="32" placeholder="Your name"></label><label class="field hidden" id="usernameField"><span>Username</span><input id="username" maxlength="20" autocomplete="username" placeholder="e.g. kofi_23"></label><label class="field"><span>Email address</span><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="field"><span>Password</span><input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="At least 8 characters"></label><button class="primary" id="authSubmit">Sign in</button></form>
  <div class="switch"><span id="switchLabel">New to ROY?</span> <button class="link" id="switchMode" type="button">Create an account</button></div><button class="demo" id="demoBtn" type="button">Explore demo first</button><p class="fine" id="finePrint">Demo activity stays on this device. Real accounts use Firebase Authentication.</p></div></div>
 </section>
-<section class="app-shell hidden" id="appView"><div class="app">
+<section class="app-shell hidden" id="appView"><div class="app"><button class="hamburger-btn global-hamburger" id="globalHamburger" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
  <aside class="sidebar" id="sidebar"><div class="side-top"><div class="brand-row"><button class="hamburger-btn" id="hamburgerTop" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><div class="side-brand brand-lockup" aria-label="ROY ANANEANSA"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-word" data-brand-word>ANANEANSA</span></div></div><div class="side-caption">Messages, made simple.</div><input class="search" id="searchInput" placeholder="Search people or rooms"></div>
  <nav class="nav"><button class="nav-btn active" data-tab="chats">Chats</button><button class="nav-btn" data-tab="rooms">Rooms</button><button class="nav-btn" data-tab="watch">Watch</button><button class="nav-btn" data-tab="games">Games</button></nav>
  <div class="section-head"><span id="listLabel">Your conversations</span><button class="small-btn hidden" id="findBtn">+ Find</button></div><div class="list" id="sideList"></div>
@@ -234,11 +234,11 @@ $("findPeopleBtn").onclick=openFindPeople;$("findBtn").onclick=openFindPeople;$(
 $("featureClose").onclick=()=>$("featureScreen").classList.add("hidden");
 function featurePage(title,html){$("featureTitle").textContent=title;$("featureBody").innerHTML=html}
 function openProfile(){if(!user)return;const p=profileData||{};featurePage("Profile & privacy",`<div class="feature-card"><h3>Your profile</h3><label class="field"><span>Display name</span><input id="pName" maxlength="32" value="${esc(user.name)}"></label><label class="field"><span>Bio (160 characters)</span><textarea id="pBio" maxlength="160">${esc(p.bio||"")}</textarea></label><label class="field"><span>Status (60 characters)</span><input id="pStatus" maxlength="60" value="${esc(p.statusText||"")}"></label><label class="field"><span>Avatar colour</span><select id="pColor"><option value="blue">Blue</option><option value="green">Green</option><option value="purple">Purple</option><option value="orange">Orange</option><option value="rose">Rose</option></select></label><label class="option-row"><input type="checkbox" id="pOnline" ${p.showOnline!==false?"checked":""}> Show my online status</label><label class="option-row"><input type="checkbox" id="pTyping" ${p.showTyping!==false?"checked":""}> Show typing indicator</label><label class="option-row"><input type="checkbox" id="pNotify" ${p.notificationsEnabled!==false?"checked":""}> Enable in-app notifications</label><button class="primary-small" id="saveProfile">Save profile</button></div>`);$("pColor").value=p.avatarColor||"blue";$("saveProfile").onclick=async()=>{const data={uid:user.uid,name:$("pName").value.trim()||user.name,username:user.username,createdAt:p.createdAt||serverTimestamp(),bio:$("pBio").value,statusText:$("pStatus").value,avatarColor:$("pColor").value,showOnline:$("pOnline").checked,showTyping:$("pTyping").checked,notificationsEnabled:$("pNotify").checked};try{if(!demo)await setDoc(doc(db,"users",user.uid),data,{merge:true});profileData={...p,...data};user.name=data.name;$("myName").textContent=user.name;$("myAvatar").textContent=initials(user.name);toast("Profile updated.")}catch(e){toast("Could not save profile: "+e.message)}}}
-function closeNavDrawer(){$("drawerOverlay").classList.add("hidden");["hamburgerBtn","hamburgerTop","featureHamburger","watchHamburger"].forEach(id=>{const b=$(id);if(b)b.setAttribute("aria-expanded","false")})}
-function openNavDrawer(){$("drawerOverlay").classList.remove("hidden");["hamburgerBtn","hamburgerTop","featureHamburger","watchHamburger"].forEach(id=>{const b=$(id);if(b)b.setAttribute("aria-expanded","true")})}
+function closeNavDrawer(){$("drawerOverlay").classList.add("hidden");["globalHamburger","hamburgerBtn","hamburgerTop","featureHamburger","watchHamburger"].forEach(id=>{const b=$(id);if(b)b.setAttribute("aria-expanded","false")})}
+function openNavDrawer(){$("drawerOverlay").classList.remove("hidden");["globalHamburger","hamburgerBtn","hamburgerTop","featureHamburger","watchHamburger"].forEach(id=>{const b=$(id);if(b)b.setAttribute("aria-expanded","true")})}
 function openFriends(){closeNavDrawer();const people=demo?samplePeople:savedPeople;featurePage("Friends",'<div class="feature-card"><h3>Your friends</h3><p class="muted">People you have connected with on ROY.</p><button class="primary-small" id="findNewFriend">Find a friend</button><div id="friendsList" style="margin-top:12px"></div></div>');$("findNewFriend").onclick=openFindPeople;const list=$("friendsList");if(!people.length){list.textContent="No saved friends yet. Use Find a friend to connect.";return}people.forEach(person=>{const b=document.createElement("button");b.className="item";b.innerHTML='<span class="avatar round"></span><span class="item-info"><span class="item-name"></span><span class="item-meta"></span></span>';b.querySelector(".avatar").textContent=initials(person.name);b.querySelector(".item-name").textContent=person.name;b.querySelector(".item-meta").textContent="@"+(person.username||"");b.onclick=()=>{closeNavDrawer();setTab("chats");openTarget({...person,type:"person"})};list.append(b)})}
 function openSettings(){closeNavDrawer();featurePage("Settings",`<div class="feature-card"><h3>App settings</h3><p>Manage your device permissions and account preferences.</p><div class="settings-actions"><button class="primary-small" id="settingsMic">Allow microphone</button><button class="primary-small" id="settingsNotify">Allow notifications</button><button class="pill-btn" id="settingsProfile">Profile & privacy settings</button></div><p class="muted" id="settingsStatus">${esc($("permissionStatus").textContent)}</p></div>`);$("settingsMic").onclick=()=>$('allowMic').click();$("settingsNotify").onclick=()=>$('allowNotifications').click();$("settingsProfile").onclick=openProfile}
-$("hamburgerBtn").onclick=openNavDrawer;$("hamburgerTop").onclick=openNavDrawer;$("drawerClose").onclick=closeNavDrawer;$("drawerBackdrop").onclick=closeNavDrawer;$("featureHamburger").onclick=openNavDrawer;$("watchHamburger").onclick=openNavDrawer;
+$("globalHamburger").onclick=openNavDrawer;$("hamburgerBtn").onclick=openNavDrawer;$("hamburgerTop").onclick=openNavDrawer;$("drawerClose").onclick=closeNavDrawer;$("drawerBackdrop").onclick=closeNavDrawer;$("featureHamburger").onclick=openNavDrawer;$("watchHamburger").onclick=openNavDrawer;
 document.querySelectorAll("[data-drawer]").forEach(button=>button.onclick=()=>{const action=button.dataset.drawer;closeNavDrawer();if(action==="profile")openProfile();else if(action==="chats")setTab("chats");else if(action==="friends")openFriends();else if(action==="rooms")setTab("rooms");else if(action==="watch")setTab("watch");else if(action==="games")setTab("games");else if(action==="notifications")openNotifications();else if(action==="settings")openSettings();else if(action==="logout")$("signOut").click()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNavDrawer()});
 const gamezCatalog=[
@@ -329,5 +329,31 @@ if(!configured)$("finePrint").textContent="Connect Firebase to enable real accou
   .side-top{display:block!important;padding:14px 16px 10px!important}
   .brand-row{display:flex!important;align-items:center!important;gap:12px!important}
   #hamburgerTop{display:flex!important;flex:0 0 40px!important}
+}
+</style>
+
+<style id="roy-global-drawer-navigation">
+/* One persistent navigation control, available on every signed-in screen */
+.global-hamburger{
+  position:fixed!important;top:12px!important;left:12px!important;
+  z-index:54!important;display:flex!important;
+  width:42px!important;height:42px!important;
+  background:rgba(255,255,255,.96)!important;
+  border:1px solid #dfe5f0!important;
+  box-shadow:0 7px 24px rgba(20,32,55,.16)!important;
+}
+#appView .nav,
+#appView .sidebar.mobile-open .nav{display:none!important}
+#appView .hamburgerTop,
+#appView #hamburgerBtn,
+#appView #featureHamburger,
+#appView #watchHamburger{display:none!important}
+#appView .side-top{padding-left:62px!important}
+#appView .main-head{padding-left:64px!important}
+#appView .watch-top{padding-left:64px!important}
+#appView .feature-head{padding-left:64px!important}
+@media(max-width:800px){
+  #appView .sidebar.mobile-open .nav{display:none!important}
+  #appView .global-hamburger{top:10px!important;left:10px!important}
 }
 </style>
