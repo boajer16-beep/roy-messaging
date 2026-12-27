@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b2a">
-<title>ROY &amp; ANANEANSA — Conversations that matter</title>
+<title>ROY ANANEANSA — Conversations that matter</title>
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#172235;--muted:#7d899b;--line:#e8edf3;--brand:#235bce;--soft:#edf3ff;--green:#21966a;--shadow:0 18px 55px #17223512}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}
@@ -42,24 +42,79 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .app-shell::before,.app-shell::after,.hero::after{animation:none!important}
 }
 
+
+/* ROY ANANEANSA — vibrant, modern motion system */
+:root{--brand:#6757e8;--soft:#f0edff;--bg:#f5f6ff;--line:#e7e5f4;--shadow:0 22px 70px #28205a18;--green:#16a985;--pink:#ef5da8;--cyan:#29b9d5;--gold:#f2b84b}
+.auth{background:#0c1027}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#101b42,#34216c 48%,#075e73)!important}
+.hero:before,.hero:after{content:"";position:absolute;inset:-18%;z-index:-1;pointer-events:none}
+.hero:before{background:radial-gradient(ellipse at 18% 25%,#ff5ca8bb 0,transparent 34%),radial-gradient(ellipse at 78% 24%,#35d6e6a8 0,transparent 35%),radial-gradient(ellipse at 58% 82%,#9472ffcc 0,transparent 40%),linear-gradient(125deg,#111b43,#43216e,#08758a);background-size:150% 150%;animation:royColorJourney 16s ease-in-out infinite alternate}
+.hero:after{background:radial-gradient(circle at 20% 70%,#ffffff1b 0 1px,transparent 2px),radial-gradient(circle at 72% 35%,#ffffff24 0 2px,transparent 3px),radial-gradient(circle at 48% 18%,#ffffff20 0 1px,transparent 2px);background-size:90px 90px,130px 130px,70px 70px;animation:royParticles 22s linear infinite}
+.hero-copy{position:relative;z-index:1;animation:royRise 1s cubic-bezier(.2,.8,.2,1) both}
+.wordmark{font-size:clamp(42px,7vw,86px);letter-spacing:.055em;line-height:1.08;text-wrap:balance;text-shadow:0 12px 38px #080a2a66}
+.brand-lockup{gap:.22em;flex-wrap:wrap}
+.brand-word{background:linear-gradient(110deg,#fff,#a9f4ff 32%,#ffd1eb 65%,#fff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent!important;animation:royWordShine 6s linear infinite!important}
+.brand-word.is-active{transform:translateY(-3px) scale(1.025);filter:drop-shadow(0 7px 18px #6de5ff66)}
+.mini-brand{font-size:clamp(18px,3vw,25px);letter-spacing:.055em}
+.hero-slide-text{max-width:490px!important;min-height:3.4em;margin-top:22px!important;font-size:clamp(16px,2vw,20px)!important;animation:royTextIn .65s ease both}
+.hero-slide-dots{display:flex;gap:8px;margin-top:23px}
+.hero-slide-dots span{width:7px;height:7px;border-radius:99px;background:#ffffff66;transition:all .35s ease}
+.hero-slide-dots span.active{width:28px;background:#fff;box-shadow:0 0 18px #ffffff88}
+.auth-side{background:linear-gradient(145deg,#fff 0%,#f5f2ff 48%,#effcff 100%);position:relative;overflow:hidden}
+.auth-side:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-170px;top:-170px;background:linear-gradient(135deg,#ff79bb44,#7a69ff44,#4bd5d544);filter:blur(3px);animation:royFloat 12s ease-in-out infinite alternate}
+.auth-card{position:relative;z-index:1;background:#ffffffc9;backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 75px #33236b16}
+.field input,.search,.composer input,.modal input,.modal textarea,.modal select{transition:border-color .2s,box-shadow .2s,transform .2s}
+.field input:focus,.search:focus,.composer input:focus,.modal input:focus,.modal textarea:focus,.modal select:focus{border-color:#8879ff;box-shadow:0 0 0 4px #8879ff20}
+.primary,.send,.feature-card button.primary-small,.modal-actions .dark{background:linear-gradient(115deg,#6655e8,#a34fd2 55%,#e45f9e)!important;border:0!important;box-shadow:0 8px 22px #7657d933;transition:transform .2s,box-shadow .2s,filter .2s}
+.primary:hover,.send:hover,.feature-card button.primary-small:hover,.modal-actions .dark:hover{transform:translateY(-2px);box-shadow:0 12px 28px #7657d944;filter:saturate(1.12)}
+.app-shell{background:radial-gradient(ellipse at 8% 8%,#d9d4ff 0,transparent 30%),radial-gradient(ellipse at 92% 92%,#c9f4f2 0,transparent 30%),linear-gradient(135deg,#f8f7ff,#f2faff)}
+.app{border:1px solid #ffffffd9;box-shadow:0 28px 90px #25205a20;border-radius:25px}
+.sidebar{background:linear-gradient(180deg,#fff,#fbfaff 58%,#f7fbff)}
+.side-brand{font-size:clamp(15px,1.6vw,21px);letter-spacing:.035em}
+.main{background:linear-gradient(145deg,#fcfbff,#f7fbff)}
+.main-head,.feature-head{background:#ffffffd9;backdrop-filter:blur(16px)}
+.nav-btn{transition:background .25s,color .25s,transform .25s}
+.nav-btn:hover{background:#f0edff;transform:translateY(-2px)}
+.nav-btn.active{background:linear-gradient(120deg,#eeeaff,#e5f8ff);color:#6554df;box-shadow:inset 0 0 0 1px #ded8ff}
+.item{transition:background .2s,transform .2s}
+.item:hover{background:linear-gradient(100deg,#f1efff,#effbff);transform:translateX(2px)}
+.feature-screen{background:linear-gradient(145deg,#f7f5ff,#f1fbff)}
+.feature-card{border:1px solid #ffffff;background:#ffffffd9;backdrop-filter:blur(12px);border-radius:19px;box-shadow:0 10px 32px #30265a0b;transition:transform .25s,box-shadow .25s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px #30265a16}
+.game-tile{border-radius:17px!important;background:linear-gradient(145deg,#fff,#f5f2ff)!important;border:1px solid #e8e2ff!important;transition:transform .25s,box-shadow .25s!important}
+.game-tile:hover{transform:translateY(-4px) scale(1.01)!important;box-shadow:0 14px 30px #6958d322!important}
+.avatar,.empty-icon{background:linear-gradient(135deg,#e9e4ff,#dff8ff);color:#6554df}
+.bubble.mine{background:linear-gradient(120deg,#6555e8,#9d55d8 58%,#d95d9e)}
+.permission-bar{background:linear-gradient(90deg,#f1efff,#edfbff);border-color:#e3e0fb}
+.watch-top{background:linear-gradient(110deg,#171b45,#54246f,#08758a)!important;color:white}
+.watch-brand{color:#fff!important}
+@keyframes royColorJourney{0%{background-position:0% 20%}50%{background-position:100% 80%}100%{background-position:20% 100%}}
+@keyframes royParticles{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,-3%,0)}}
+@keyframes royRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes royTextIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes royWordShine{to{background-position:220% center}}
+@keyframes royFloat{to{transform:translate(-55px,70px) scale(1.18)}}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.hero{min-height:34svh;padding:30px 25px}.wordmark{font-size:clamp(36px,10vw,58px)}.hero-slide-text{min-height:2.8em;margin-top:12px!important}.hero-slide-dots{margin-top:12px}.auth-side{min-height:66svh;padding:18px}.auth-card{padding:22px;border-radius:22px}.app-shell{padding:0}.app{height:100svh;min-height:0;border-radius:0;grid-template-columns:1fr}.sidebar{border-right:0}.side-brand{font-size:17px}.feature-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
 <section class="auth" id="authView">
- <div class="hero"><div class="hero-copy"><div class="wordmark brand-lockup"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-amp">&amp;</span><span class="brand-word" data-brand-word>ANANEANSA</span></div><p>A calmer space for conversations that matter. Find your people, join a room, and stay connected.</p></div></div>
- <div class="auth-side"><div class="auth-card"><div class="mini-brand brand-lockup"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-amp">&amp;</span><span class="brand-word" data-brand-word>ANANEANSA</span></div><div id="modeNote" class="notice">Create an account with your display name, username, email and password.</div><div class="eyebrow">Your space to connect</div><h1 id="authTitle">Welcome back.</h1><p class="sub" id="authSub">Sign in to continue your conversations.</p>
+ <div class="hero"><div class="hero-copy"><div class="wordmark brand-lockup"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-word" data-brand-word>ANANEANSA</span></div><p id="heroSlideText" class="hero-slide-text">Conversations that matter. People who make every moment count.</p><div class="hero-slide-dots" aria-label="Brand slideshow"><span class="active"></span><span></span><span></span><span></span></div></div></div>
+ <div class="auth-side"><div class="auth-card"><div class="mini-brand brand-lockup"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-word" data-brand-word>ANANEANSA</span></div><div id="modeNote" class="notice">Create an account with your display name, username, email and password.</div><div class="eyebrow">Your space to connect</div><h1 id="authTitle">Welcome back.</h1><p class="sub" id="authSub">Sign in to continue your conversations.</p>
  <form id="authForm"><label class="field hidden" id="nameField"><span>Display name</span><input id="displayName" maxlength="32" placeholder="Your name"></label><label class="field hidden" id="usernameField"><span>Username</span><input id="username" maxlength="20" autocomplete="username" placeholder="e.g. kofi_23"></label><label class="field"><span>Email address</span><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="field"><span>Password</span><input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="At least 8 characters"></label><button class="primary" id="authSubmit">Sign in</button></form>
  <div class="switch"><span id="switchLabel">New to ROY?</span> <button class="link" id="switchMode" type="button">Create an account</button></div><button class="demo" id="demoBtn" type="button">Explore demo first</button><p class="fine" id="finePrint">Demo activity stays on this device. Real accounts use Firebase Authentication.</p></div></div>
 </section>
 <section class="app-shell hidden" id="appView"><div class="app">
- <aside class="sidebar" id="sidebar"><div class="side-top"><div class="brand-row"><div class="side-brand brand-lockup" aria-label="ROY and ANANEANSA"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-amp">&amp;</span><span class="brand-word" data-brand-word>ANANEANSA</span></div></div><div class="side-caption">Messages, made simple.</div><input class="search" id="searchInput" placeholder="Search people or rooms"></div>
+ <aside class="sidebar" id="sidebar"><div class="side-top"><div class="brand-row"><div class="side-brand brand-lockup" aria-label="ROY ANANEANSA"><span class="brand-word is-active" data-brand-word>ROY</span><span class="brand-word" data-brand-word>ANANEANSA</span></div></div><div class="side-caption">Messages, made simple.</div><input class="search" id="searchInput" placeholder="Search people or rooms"></div>
  <nav class="nav"><button class="nav-btn active" data-tab="chats">Chats</button><button class="nav-btn" data-tab="rooms">Rooms</button><button class="nav-btn" data-tab="watch">Watch</button><button class="nav-btn" data-tab="games">Games</button></nav>
  <div class="section-head"><span id="listLabel">Your conversations</span><button class="small-btn hidden" id="findBtn">+ Find</button></div><div class="list" id="sideList"></div>
  <div class="side-bottom"><div class="avatar round" id="myAvatar">R</div><div class="me"><span id="myName">Your profile</span><small id="myHandle">@you</small></div><button class="small-btn" id="profileBtn">Profile</button><button class="small-btn" id="signOut">Out</button></div></aside>
- <main class="main" id="mainArea"><header class="main-head" id="chatHeader"><div class="avatar round">R</div><div><div class="head-title">Welcome to ROY &amp; ANANEANSA</div><div class="head-sub">Choose a conversation or a room.</div></div><div class="head-actions"><button class="action-btn" id="findPeopleBtn">Find</button><button class="action-btn" id="featureBtn">Explore</button></div></header>
+ <main class="main" id="mainArea"><header class="main-head" id="chatHeader"><div class="avatar round">R</div><div><div class="head-title">Welcome to ROY ANANEANSA</div><div class="head-sub">Choose a conversation or a room.</div></div><div class="head-actions"><button class="action-btn" id="findPeopleBtn">Find</button><button class="action-btn" id="featureBtn">Explore</button></div></header>
  <div class="permission-bar" id="permissionBar"><strong>Device permissions</strong><span id="permissionStatus">Microphone and notifications are off until you allow them.</span><button type="button" id="allowMic">Allow microphone</button><button type="button" id="allowNotifications">Allow notifications</button></div><div class="room-welcome hidden" id="roomWelcome"><strong id="roomTitle">Room</strong><p id="roomDescription">A public place to talk.</p></div><div class="messages" id="messages"><div class="empty-state"><div class="empty-icon">R</div><h2>Good conversations start here.</h2><p>Choose a friend or join a public room. Your chats will appear here.</p></div></div><div class="typing-line hidden" id="typingLine"></div>
  <form class="composer hidden" id="composer"><button class="record-btn" id="recordVoice" type="button" title="Record a voice message">🎙 Record</button><input id="messageText" maxlength="2000" autocomplete="off" placeholder="Write a message..."><button class="send">Send</button></form></main>
- <section class="watch-screen hidden" id="watchScreen"><header class="watch-top"><div class="watch-brand">ROY.</div><div class="watch-label">WATCH · VIDEOS FOR YOU</div><button class="watch-refresh" id="watchRefresh">Refresh</button><button class="watch-close" id="watchClose">Back</button></header><div class="watch-feed" id="watchFeed"><div class="watch-state">Open Watch to load videos.</div></div></section>
+ <section class="watch-screen hidden" id="watchScreen"><header class="watch-top"><div class="watch-brand">ROY ANANEANSA</div><div class="watch-label">WATCH · VIDEOS FOR YOU</div><button class="watch-refresh" id="watchRefresh">Refresh</button><button class="watch-close" id="watchClose">Back</button></header><div class="watch-feed" id="watchFeed"><div class="watch-state">Open Watch to load videos.</div></div></section>
  <section class="feature-screen hidden" id="featureScreen"><header class="feature-head"><h2 id="featureTitle">ROY Explore</h2><button class="action-btn" id="featureClose">Close</button></header><div class="feature-body" id="featureBody"></div></section>
 </div></section>
 <div class="toast hidden" id="toast"></div><div class="modal-back hidden" id="modalBack"><div class="modal"><h2 id="modalTitle">Find people</h2><p id="modalText">Search for a ROY member by exact username.</p><div id="modalContent"><input id="modalInput" placeholder="Username (without @)"></div><div class="modal-actions"><button id="modalClose">Cancel</button><button class="dark" id="modalAction">Search</button></div></div></div>
@@ -82,6 +137,24 @@ const $=id=>document.getElementById(id);
     active=(active+1)%words.length;
     words.forEach((word,index)=>word.classList.toggle("is-active",index===active));
   },5000);
+})();
+// Rotating welcome slideshow: changes the hero message and active indicator every five seconds.
+(()=>{
+ const copy=[
+  "Conversations that matter. People who make every moment count.",
+  "Find your people. Share ideas. Keep the connection alive.",
+  "From science to football, music to games — there is room for you.",
+  "One community. Many voices. A brighter way to stay connected."
+ ];
+ const target=document.getElementById("heroSlideText");
+ const dots=[...document.querySelectorAll(".hero-slide-dots span")];
+ if(!target||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let index=0;
+ window.setInterval(()=>{
+  index=(index+1)%copy.length;
+  target.classList.remove("hero-slide-text");void target.offsetWidth;target.textContent=copy[index];target.classList.add("hero-slide-text");
+  dots.forEach((dot,i)=>dot.classList.toggle("active",i===index));
+ },5000);
 })();
 const rooms=[{id:"general",name:"General",desc:"Meet the community"},{id:"science",name:"Science & learning",desc:"Ideas, questions and discoveries"},{id:"football",name:"Football",desc:"The beautiful game"},{id:"music",name:"Music corner",desc:"Songs and artists"}];
 const samplePeople=[{uid:"demo-alex",name:"Alex Morgan",username:"alexm"},{uid:"demo-jordan",name:"Jordan Lee",username:"jordanl"},{uid:"demo-sam",name:"Sam Taylor",username:"samt"}];
@@ -157,7 +230,7 @@ const gamezCatalog=[
 {id:"snake",name:"Snake",category:"Casual",url:"https://www.gamez123.com/en/games/snake/?embed=1",credit:"https://www.gamez123.com/en/games/snake/"}
 ];
 function openGames(){
-  featurePage("ROY Games",`<div class="feature-card"><h3>Game library</h3><p>Choose a game to play inside ROY. These are third-party embedded games. Their own multiplayer features, where available, are controlled by the game provider—not by ROY.</p><div class="game-grid" id="gamezGrid"></div></div><div class="feature-card"><h3>Friend invitations</h3><p>Search a ROY username to check whether your friend is online and send a game invitation. An invitation does not automatically link two third-party game sessions; both players may need to use the game's own online-room feature.</p><button class="primary-small" id="findGameFriend">Find a player</button><div id="incomingGameInvites" class="muted" style="margin-top:10px"></div></div><div class="feature-card"><h3>Create a ROY quiz</h3><input id="gameTitle" placeholder="Quiz title (e.g. Science challenge)" maxlength="70"><textarea id="gameDesc" placeholder="Short description" maxlength="300"></textarea><div id="questionBuilder"><input class="qtext" placeholder="Question 1" maxlength="500"><input class="qopt" placeholder="Option A"><input class="qopt" placeholder="Option B"><input class="qopt" placeholder="Option C (optional)"><input class="qopt" placeholder="Option D (optional)"><label class="field"><span>Correct option number (1–4)</span><input id="correctIndex" type="number" min="1" max="4" value="1"></label><textarea id="qExplain" placeholder="Explanation (optional)" maxlength="800"></textarea></div><button class="primary-small" id="createGame">Create quiz</button></div><div class="feature-card"><h3>Available ROY quizzes</h3><div id="gameList" class="muted">Loading quizzes…</div></div>`);
+  featurePage("ROY Games",`<div class="feature-card"><h3>Game library</h3><p>Choose a game to play inside ROY ANANEANSA These are third-party embedded games. Their own multiplayer features, where available, are controlled by the game provider—not by ROY ANANEANSA</p><div class="game-grid" id="gamezGrid"></div></div><div class="feature-card"><h3>Friend invitations</h3><p>Search a ROY username to check whether your friend is online and send a game invitation. An invitation does not automatically link two third-party game sessions; both players may need to use the game's own online-room feature.</p><button class="primary-small" id="findGameFriend">Find a player</button><div id="incomingGameInvites" class="muted" style="margin-top:10px"></div></div><div class="feature-card"><h3>Create a ROY quiz</h3><input id="gameTitle" placeholder="Quiz title (e.g. Science challenge)" maxlength="70"><textarea id="gameDesc" placeholder="Short description" maxlength="300"></textarea><div id="questionBuilder"><input class="qtext" placeholder="Question 1" maxlength="500"><input class="qopt" placeholder="Option A"><input class="qopt" placeholder="Option B"><input class="qopt" placeholder="Option C (optional)"><input class="qopt" placeholder="Option D (optional)"><label class="field"><span>Correct option number (1–4)</span><input id="correctIndex" type="number" min="1" max="4" value="1"></label><textarea id="qExplain" placeholder="Explanation (optional)" maxlength="800"></textarea></div><button class="primary-small" id="createGame">Create quiz</button></div><div class="feature-card"><h3>Available ROY quizzes</h3><div id="gameList" class="muted">Loading quizzes…</div></div>`);
   const grid=$("gamezGrid");gamezCatalog.forEach(g=>{const tile=document.createElement("div");tile.className="game-tile";tile.innerHTML=`<span class="game-tag">${esc(g.category)}</span><h3>${esc(g.name)}</h3><p>Play in ROY · Single-player embed</p><button class="primary-small game-play">Play</button><button class="pill-btn game-invite">Invite friend</button>`;tile.querySelector(".game-play").onclick=()=>openGamez(g);tile.querySelector(".game-invite").onclick=()=>inviteToGame(g);grid.append(tile)});
   $("createGame").onclick=createGame;$("findGameFriend").onclick=()=>inviteToGame(gamezCatalog[3]);renderIncomingGameInvites();loadGames();
 }
