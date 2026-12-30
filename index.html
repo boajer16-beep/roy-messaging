@@ -357,3 +357,17 @@ if(!configured)$("finePrint").textContent="Connect Firebase to enable real accou
   #appView .global-hamburger{top:10px!important;left:10px!important}
 }
 </style>
+
+<style id="roy-single-hamburger-only">
+/* Keep exactly one hamburger control across the entire signed-in app */
+#appView button.hamburger-btn:not(#globalHamburger){
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+#appView #globalHamburger{
+  display:flex!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+</style>
